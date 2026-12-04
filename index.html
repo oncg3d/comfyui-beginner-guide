@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ComfyUI 零基礎完全入門講義｜完整圖文互動版</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">C</span>
+        <span>ComfyUI 入門講義</span>
+        <span class="brand-sub">零基礎・完整雙語互動版</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="btn mobile-menu-btn" id="tocToggleBtn" aria-label="展開目錄">
+          📑 目錄
+        </button>
+        <button type="button" class="btn" id="printBtn" title="列印或另存為 PDF 講義">
+          🖨️ 列印 / PDF
+        </button>
+        <button type="button" class="btn btn-icon" id="themeToggleBtn" aria-label="切換淺色或深色模式" title="切換主題模式">
+          🌙 深色
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Shell -->
+  <div class="page-shell" id="top">
+    <!-- Sticky Sidebar Table of Contents -->
+    <aside class="toc-sidebar" id="tocSidebar" aria-label="講義目錄">
+      <div class="toc-title">講義章節目錄</div>
+      <ul class="toc-list">
+        <li><a class="toc-link active" href="#ch1"><span class="toc-num">1</span>什麼是 ComfyUI？</a></li>
+        <li><a class="toc-link" href="#ch2"><span class="toc-num">2</span>六大核心功能解析</a></li>
+        <li><a class="toc-link" href="#ch3"><span class="toc-num">3</span>互動教室：3 大工作流</a></li>
+        <li><a class="toc-link" href="#ch4"><span class="toc-num">4</span>八大實戰運用範圍</a></li>
+        <li><a class="toc-link" href="#ch5"><span class="toc-num">5</span>零失敗安裝與資料夾</a></li>
+        <li><a class="toc-link" href="#ch6"><span class="toc-num">6</span>中英對照速查與迷思</a></li>
+        <li><a class="toc-link" href="#ch7"><span class="toc-num">7</span>學習路線與隨堂測驗</a></li>
+      </ul>
+      <div class="toc-tip">
+        <strong>💡 升級亮點導覽</strong>
+        第 3 章可自由切換 <strong>3 種實戰互動工作流</strong>；第 5 章附<strong>安裝步驟與模型資料夾地圖</strong>；第 6 章提供<strong>即時搜尋中英對照表</strong>！
+      </div>
+    </aside>
+
+    <!-- Main Handout Column -->
+    <main class="handout-content">
+      <!-- HERO SECTION -->
+      <section class="hero-card">
+        <div class="hero-eyebrow">✨ 新手友善・完整圖文互動雙語教材</div>
+        <h1 class="hero-title">
+          <span>ComfyUI</span> 零基礎完全入門講義
+        </h1>
+        <p class="hero-lead">
+          不用懂寫程式！用「樂高積木連連看」的思維，帶你從零認識目前開源界最強大的 AI 圖像、影片與多模態生成工作流引擎——完整涵蓋核心原理、3 套互動工作流範例、八大應用範圍、安裝圖解與中英術語速查表。
+        </p>
+
+        <div class="hero-meta">
+          <span class="meta-pill">🎯 對象：完全初學者 / 設計師 / 創作者</span>
+          <span class="meta-pill">⏱️ 閱讀時間：約 20 分鐘</span>
+          <span class="meta-pill">🧩 互動體驗：3 大模擬工作流 + 雙語即時搜尋</span>
+        </div>
+
+        <div class="hero-visual-wrap">
+          <img src="assets/hero-comfyui.jpg" alt="ComfyUI 節點式工作流與 AI 生成視覺概念圖" />
+          <div class="hero-visual-caption">
+            <span><strong>核心精神：</strong>將複雜的 AI 生成步驟拆解成可視化模組節點，用光線般清楚的連線串接出無限可能。</span>
+            <span>🖼️ 圖 0-1｜視覺化節點工作流概念</span>
+          </div>
+        </div>
+
+        <div class="spelling-note">
+          <strong>📌 名稱小提醒：</strong>平常口語常會不小心拼成 <em>ConfyUI</em>，正確拼法是 <strong>ComfyUI</strong>（來自 <em>Comfortable UI</em>，意思是「舒適順手的使用者介面」），搜尋教學或下載套件時記得用 <strong>m</strong> 喔！
+        </div>
+      </section>
+
+      <!-- CHAPTER 1 -->
+      <section class="chapter-section" id="ch1">
+        <div class="chapter-header">
+          <span class="chapter-badge">第 1 章</span>
+          <div>
+            <h2>什麼是 ComfyUI？用生活比喻三分鐘秒懂</h2>
+            <p class="chapter-subtitle">拋開生硬的工程術語，先理解它為什麼能成為 AI 創作圈的共同標準</p>
+          </div>
+        </div>
+
+        <p>
+          <strong>ComfyUI</strong> 是一套免費、開源的 <strong>節點式（Node-based）AI 生成介面</strong>。簡單來說，它就像一個「AI 創作工作台」，專門用來驅動各種開源的 AI 生成模型（例如 Stable Diffusion、Flux、SDXL，以及最新的 AI 影片與 3D 模型）。
+        </p>
+        <p>
+          為什麼大家學 AI 畫圖或做 AI 影片，最後幾乎都會認識 ComfyUI？我們用「做料理」來比喻最清楚：
+        </p>
+
+        <div class="analogy-grid">
+          <div class="analogy-card">
+            <span class="analogy-tag">傳統網頁介面 / 線上生圖網站</span>
+            <h4>🍱 像一台「全自動微波爐」</h4>
+            <p>
+              按鈕都已經幫你固定好：輸入文字、選幾個預設選項、按下生成就能出圖。
+            </p>
+            <ul>
+              <li>優點：第一天打開就能立刻出圖，門檻極低。</li>
+              <li>限制：想微調中間某一步（例如先控姿勢、再換衣服、最後只修臉部高畫質），往往被固定介面綁死，很難客製化。</li>
+            </ul>
+          </div>
+
+          <div class="analogy-card highlight">
+            <span class="analogy-tag">ComfyUI 節點工作流</span>
+            <h4>🍳 像一座「模組化專業廚房」</h4>
+            <p>
+              把整個產圖流程拆解成一個個獨立的「積木方塊（節點）」，用線把它們串起來。
+            </p>
+            <ul>
+              <li>優點：每一個步驟完全透明，能自由組合「草圖控制 + 風格模型 + 局部重繪 + 4K 放大」，做成一條專屬的自動化生產線！</li>
+              <li>迷人之處：<strong>流程可以存成檔案重複使用</strong>，甚至直接載入大神做好的成品流程。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-icon">🪄</div>
+          <div class="callout-body">
+            <strong>ComfyUI 最受歡迎的黑科技：「圖片本身就是說明書！」</strong>
+            <p>
+              ComfyUI 產出的每一張 PNG 圖片，都會自動把整套節點連線設計（JSON 工作流）悄悄藏在圖片的檔案資訊裡。下次你在網路上看到別人分享的 ComfyUI 作品原圖，只要<strong>直接把圖片拖進你的 ComfyUI 視窗</strong>，對方的所有節點與參數就會原封不動地重現出來，一秒學會別人的神級配方！
+            </p>
+          </div>
+        </div>
+
+        <h3>📊 一表看懂：ComfyUI 與傳統生圖工具的差異</h3>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>比較面向</th>
+                <th class="col-comfy">ComfyUI（節點式工作流）</th>
+                <th>傳統表單介面（如 A1111 WebUI）</th>
+                <th>線上付費生圖平台（如 Midjourney）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>上手速度</td>
+                <td class="col-comfy">中等（看懂 7 個基礎節點就通了）</td>
+                <td>快（填表單與滑桿即可）</td>
+                <td>最快（打字就能出圖）</td>
+              </tr>
+              <tr>
+                <td>控制精準度</td>
+                <td class="col-comfy"><span class="badge-good">極高</span>可精細控構圖、姿勢、光影、局部修改</td>
+                <td>高（靠外掛支援，多步驟較繁瑣）</td>
+                <td>中低（偏抽卡感，難完全指定細節）</td>
+              </tr>
+              <tr>
+                <td>顯卡記憶體消耗</td>
+                <td class="col-comfy"><span class="badge-good">極省</span>智慧管理 VRAM，8GB 顯卡也能跑</td>
+                <td>較高（容易爆顯存）</td>
+                <td>免本地顯卡（走雲端月費制）</td>
+              </tr>
+              <tr>
+                <td>新模型支援速度</td>
+                <td class="col-comfy"><span class="badge-good">最快</span>Flux、影片模型多半首日支援</td>
+                <td>較慢</td>
+                <td>只能用平台自家封閉模型</td>
+              </tr>
+              <tr>
+                <td>商業批次自動化</td>
+                <td class="col-comfy"><span class="badge-good">最強</span>內建 API，可接企業後台大量產圖</td>
+                <td>普通</td>
+                <td>受限平台規範，難客製整合</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CHAPTER 2 -->
+      <section class="chapter-section" id="ch2">
+        <div class="chapter-header">
+          <span class="chapter-badge">第 2 章</span>
+          <div>
+            <h2>ComfyUI 六大核心功能解析</h2>
+            <p class="chapter-subtitle">不只是「打字生圖」，它是一整套涵蓋圖像、影片、精準控制與自動化的 AI 工廠</p>
+          </div>
+        </div>
+
+        <p>
+          許多新手以為 ComfyUI 只是一個畫圖軟體，其實它真正的威力在於<strong>「把所有最新 AI 能力串成一條可重複執行的管線」</strong>。以下是最關鍵的六大核心功能：
+        </p>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">🧩</div>
+            <h4>1. 視覺化節點管線</h4>
+            <p>
+              將「載入模型 → 讀懂提示詞 → 生成畫面 → 放大修圖」拆成積木，支援條件分支、群組整理與子圖（Subgraph）封裝，複雜流程依然井然有序。
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🌐</div>
+            <h4>2. 全模型生態大一統</h4>
+            <p>
+              一個介面通吃幾乎所有開源 AI 模型：靜態圖（SDXL、Flux、SD 3.5）、影片（Wan、LTX-Video、AnimateDiff）、3D 生成、去背與語音模型都能串在一起。
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h4>3. 智慧快取與低顯存最佳化</h4>
+            <p>
+              只修改最後的放大倍率或提示詞？ComfyUI 會自動記住前面算過的結果，<strong>只重算有變動的節點</strong>！並自動釋放閒置顯存，大幅縮短等待時間。
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h4>4. 精準結構與風格控制</h4>
+            <p>
+              透過 <code>ControlNet</code> 鎖定人物骨架、線稿輪廓與空間深度；再搭配 <code>LoRA</code> 與 <code>IP-Adapter</code> 注入指定畫風或固定角色臉孔，告別「盲抽開獎」。
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">✨</div>
+            <h4>5. 局部重繪與超解析度修復</h4>
+            <p>
+              內建遮罩（Mask）塗抹重繪、自動偵測人臉與手部進行二次細化（FaceDetailer），以及將圖片無損放大至 4K 印刷級別的細節補強流程。
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h4>6. 批次運算與商用 API</h4>
+            <p>
+              可一次讀取整個資料夾的商品照自動套用統一風格，或透過內建的 Headless API 串接自家網站與 App，將個人工作流升級成自動化商業服務。
+            </p>
+          </article>
+        </div>
+
+        <h3>🎨 圖解核心威力：結構控制（ControlNet）× 風格遷移（LoRA / IP-Adapter）</h3>
+        <p>
+          在商業專案中，最怕 AI「自由發揮過度」。ComfyUI 強大之處在於能把<strong>「要畫什麼形狀（結構）」</strong>與<strong>「要用什麼筆觸配色（風格）」</strong>分開輸入，精準合成出你心目中的畫面：
+        </p>
+
+        <figure class="figure-card">
+          <img src="assets/control-style-triptych.jpg" alt="左：線稿骨架結構控制；中：風格色彩參考；右：精準合成的成品畫作" />
+          <figcaption class="figure-caption-grid cols-3">
+            <div class="caption-step">
+              <span class="caption-step-num">STEP 1｜結構鎖定</span>
+              <strong>骨架 / 線稿 / 深度圖 (ControlNet)</strong>
+              <span>先提供舞者姿勢與拱門輪廓，確保 AI 嚴格遵守你的構圖與透視，不再畫歪。</span>
+            </div>
+            <div class="caption-step">
+              <span class="caption-step-num">STEP 2｜風格注入</span>
+              <strong>畫風 / 材質參考 (LoRA・IP-Adapter)</strong>
+              <span>輸入印象派油畫質感與青綠、暖金配色靈感，告訴 AI 要用哪種藝術語言來上色。</span>
+            </div>
+            <div class="caption-step">
+              <span class="caption-step-num">STEP 3｜精準成品</span>
+              <strong>可控的高質感輸出</strong>
+              <span>同時保留原圖的精準姿勢與建築結構，並完美融合指定油畫筆觸與光影氛圍。</span>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- CHAPTER 3 (UPGRADED WITH 3 SWITCHABLE INTERACTIVE WORKFLOWS) -->
+      <section class="chapter-section" id="ch3">
+        <div class="chapter-header">
+          <span class="chapter-badge">第 3 章</span>
+          <div>
+            <h2>互動教室：3 大經典工作流實戰圖解</h2>
+            <p class="chapter-subtitle">從「打字生圖」進階到「圖生圖＋風格 LoRA」與「ControlNet 控圖＋4K 放大」，親手點選就能看懂！</p>
+          </div>
+        </div>
+
+        <p>
+          AI 畫圖並不是「從資料庫剪貼拼湊」，而是透過<strong>擴散模型（Diffusion）的「去噪（Denoising）」魔法</strong>：先從一張雜亂的隨機雜訊開始，根據文字與參考圖的條件引導，一步步擦除雜訊、雕塑細節，最後還原成清晰作品。
+        </p>
+
+        <figure class="figure-card">
+          <img src="assets/diffusion-process.jpg" alt="從雜訊經由潛空間去噪逐漸浮現為精緻風景畫的視覺比喻" />
+          <figcaption class="figure-caption-grid cols-4">
+            <div class="caption-step">
+              <span class="caption-step-num">階段 1</span>
+              <strong>空白雜訊畫布</strong>
+              <span>從 <code>Empty Latent</code> 建立充滿數學隨機雜訊的潛在畫布。</span>
+            </div>
+            <div class="caption-step">
+              <span class="caption-step-num">階段 2</span>
+              <strong>語意條件引導</strong>
+              <span><code>CLIP</code> 把你的文字翻譯成 AI 懂的數學指令，指引創作方向。</span>
+            </div>
+            <div class="caption-step">
+              <span class="caption-step-num">階段 3</span>
+              <strong>逐步迭代去噪</strong>
+              <span><code>KSampler</code> 反覆執行約 20~30 步，從模糊輪廓雕琢出豐富細節。</span>
+            </div>
+            <div class="caption-step">
+              <span class="caption-step-num">階段 4</span>
+              <strong>影像解碼顯影</strong>
+              <span><code>VAE Decode</code> 把壓縮的潛空間資料還原成肉眼可見的高清像素圖。</span>
+            </div>
+          </figcaption>
+        </figure>
+
+        <h3>🕹️ 動手切換！3 套必學 ComfyUI 互動工作流範例</h3>
+        <p>
+          點擊下方頁籤可即時切換 <strong>3 種最實用的工作流架構</strong>。點選畫布上的任意積木節點可查看白話解析與接口顏色，點擊<strong>「▶ 模擬生成流程 (Queue)」</strong>即可觀看動畫演示！
+        </p>
+
+        <div class="workflow-studio" id="workflowStudio">
+          <div class="studio-toolbar">
+            <div class="studio-title">
+              <div class="studio-dots"><span></span><span></span><span></span></div>
+              <span id="studioHeaderTitle">ComfyUI 互動模擬畫布</span>
+            </div>
+            <div class="studio-controls">
+              <span class="studio-status" id="simStatus">點選任意節點查看詳解</span>
+              <button type="button" class="btn btn-primary" id="runSimBtn">▶ 模擬生成流程 (Queue)</button>
+            </div>
+          </div>
+
+          <!-- 3 Workflow Switcher Tabs -->
+          <div class="studio-tabs" id="workflowTabs" role="tablist" aria-label="切換工作流範例">
+            <button type="button" class="wf-tab-btn active" data-wf="txt2img" role="tab" aria-selected="true">
+              ✨ 範例 A：基礎文生圖 (Txt2Img) <span class="wf-tab-pill">新手必修</span>
+            </button>
+            <button type="button" class="wf-tab-btn" data-wf="img2img" role="tab" aria-selected="false">
+              🎨 範例 B：圖生圖＋風格 LoRA <span class="wf-tab-pill">草圖轉繪</span>
+            </button>
+            <button type="button" class="wf-tab-btn" data-wf="controlnet" role="tab" aria-selected="false">
+              🎯 範例 C：ControlNet 控圖＋4K 放大 <span class="wf-tab-pill">商業實戰</span>
+            </button>
+          </div>
+
+          <div class="studio-summary-bar" id="wfSummaryBar">
+            <span id="wfSummaryText"><strong>學習重點：</strong>認識 ComfyUI 最基本的 7 個節點與 6 種連線顏色。</span>
+          </div>
+
+          <div class="studio-body">
+            <!-- Dynamic SVG Canvas rendered by script.js -->
+            <div class="canvas-pane" id="workflowCanvasPane"></div>
+
+            <!-- Live Inspector Panel -->
+            <div class="inspector-pane" id="inspectorPane">
+              <span class="inspector-badge" id="insBadge">節點 1 / 7</span>
+              <h4 id="insTitle">Load Checkpoint（載入大模型）</h4>
+              <div class="inspector-analogy" id="insAnalogy"></div>
+              <p class="inspector-desc" id="insDesc"></p>
+              <div class="inspector-ports">
+                <div class="port-box">
+                  <div class="port-box-title">輸入（左接口）</div>
+                  <div class="port-pills" id="insInputs"></div>
+                </div>
+                <div class="port-box">
+                  <div class="port-box-title">輸出（右接口）</div>
+                  <div class="port-pills" id="insOutputs"></div>
+                </div>
+              </div>
+              <div class="inspector-tip" id="insTip"></div>
+            </div>
+          </div>
+        </div>
+
+        <h3>✨ 視覺實例對照：草圖重繪（範例 B）與 4K 超解析度放大（範例 C）</h3>
+        <p>
+          當你學會把「原圖參考（Img2Img / ControlNet）」、「風格外掛（LoRA）」與「放大節點（Upscale）」串起來，就能把一張隨手畫的鉛筆草圖，一路升級成印刷等級的精緻插畫：
+        </p>
+
+        <figure class="figure-card">
+          <img src="assets/img2img-upscale-showcase.jpg" alt="左：海邊咖啡街鉛筆草圖；中：吉卜力風格水彩重繪；右：4K超解析度細節放大對比" />
+          <figcaption class="figure-caption-grid cols-3">
+            <div class="caption-step">
+              <span class="caption-step-num">階段 A｜原始輸入</span>
+              <strong>手繪線稿 / 參考草圖</strong>
+              <span>透過 <code>Load Image</code> 匯入鉛筆草圖或手機隨手拍的照片，決定場景構圖。</span>
+            </div>
+            <div class="caption-step">
+              <span class="caption-step-num">階段 B｜風格重繪</span>
+              <strong>圖生圖 + LoRA 注入畫風</strong>
+              <span>加入水彩／動畫風格 <code>LoRA</code> 並調整 <code>Denoise = 0.55</code>，完美保留建築透視又換上溫暖夕陽光影。</span>
+            </div>
+            <div class="caption-step">
+              <span class="caption-step-num">階段 C｜高清放大</span>
+              <strong>4K AI 超解析度細節補強</strong>
+              <span>尾端接上 <code>Upscale Image (Using Model)</code>，讓石板路、花瓣與玻璃反光呈現銳利 4K 質感。</span>
+            </div>
+          </figcaption>
+        </figure>
+
+        <h3>🌈 新手防呆口訣：連線顏色小抄（同色才能相連！）</h3>
+        <p>
+          拉線時最常問「這條線要接去哪？」其實 ComfyUI 設計了直覺的<strong>顏色防呆機制</strong>：原則上<strong>相同顏色的圓點就能互相接在一起</strong>！
+        </p>
+
+        <div class="wire-legend">
+          <div class="wire-item">
+            <span class="wire-dot" style="background: var(--wire-model);"></span>
+            <div><strong>紫色 — MODEL（主模型）</strong><span>AI 的核心繪圖大腦，可先串接 LoRA 再進採樣器。</span></div>
+          </div>
+          <div class="wire-item">
+            <span class="wire-dot" style="background: var(--wire-clip);"></span>
+            <div><strong>黃色 — CLIP（文字理解器）</strong><span>負責把人類語言翻譯成 AI 聽得懂的向量。</span></div>
+          </div>
+          <div class="wire-item">
+            <span class="wire-dot" style="background: var(--wire-cond);"></span>
+            <div><strong>橘色 — CONDITIONING（條件）</strong><span>正向/負向提示詞指令，也可經由 ControlNet 疊加結構條件。</span></div>
+          </div>
+          <div class="wire-item">
+            <span class="wire-dot" style="background: var(--wire-latent);"></span>
+            <div><strong>粉色 — LATENT（潛空間資料）</strong><span>壓縮後的數學草稿，速度快、最省記憶體。</span></div>
+          </div>
+          <div class="wire-item">
+            <span class="wire-dot" style="background: var(--wire-vae);"></span>
+            <div><strong>紅色 — VAE（編解碼器）</strong><span>負責把圖片「壓縮成草稿」或把草稿「顯影成真圖」。</span></div>
+          </div>
+          <div class="wire-item">
+            <span class="wire-dot" style="background: var(--wire-image);"></span>
+            <div><strong>藍色 — IMAGE（可視影像）</strong><span>肉眼看得到的像素圖，可供 ControlNet 讀取、放大或存檔。</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4 -->
+      <section class="chapter-section" id="ch4">
+        <div class="chapter-header">
+          <span class="chapter-badge">第 4 章</span>
+          <div>
+            <h2>ComfyUI 的運用範圍：八大真實實戰場景</h2>
+            <p class="chapter-subtitle">從個人興趣創作到電商、室內設計、動漫遊戲與企業級自動化產線</p>
+          </div>
+        </div>
+
+        <p>
+          因為 ComfyUI 同時擁有「高自由度」與「極高穩定重現性」，它早已從極客玩具演變成各行各業的生產力引擎。下面這張視覺總覽展示了四大最具代表性的產出方向：
+        </p>
+
+        <figure class="figure-card">
+          <img src="assets/use-cases-grid.jpg" alt="四大應用成果：電商商品攝影、動漫角色設計、建築室內渲染、3D動畫風格場景" />
+          <figcaption class="figure-caption-grid cols-4">
+            <div class="caption-step">
+              <span class="caption-step-num">左上｜商業攝影</span>
+              <strong>電商商品棚拍</strong>
+              <span>保留真實商品外觀，自動生成大理石、水珠與專業棚燈光影。</span>
+            </div>
+            <div class="caption-step">
+              <span class="caption-step-num">右上｜遊戲動漫</span>
+              <strong>角色概念與立繪</strong>
+              <span>鎖定畫風與角色特徵，快速產出高品質賽博龐克或日系立繪。</span>
+            </div>
+            <div class="caption-step">
+              <span class="caption-step-num">左下｜空間建築</span>
+              <strong>室內設計效果圖</strong>
+              <span>將線框草圖或毛胚屋一鍵轉成北歐、極簡等寫實採光渲染圖。</span>
+            </div>
+            <div class="caption-step">
+              <span class="caption-step-num">右下｜影音動畫</span>
+              <strong>AI 影視與分鏡動畫</strong>
+              <span>結合圖生影片與動態控制，打造電影級 3D 動畫短片與宣傳片。</span>
+            </div>
+          </figcaption>
+        </figure>
+
+        <h3>🔍 依領域探索 8 大應用場景（點選標籤篩選）</h3>
+        <div class="filter-bar" id="usecaseFilters" role="tablist" aria-label="篩選應用領域">
+          <button type="button" class="filter-btn active" data-filter="all">全部場景 (8)</button>
+          <button type="button" class="filter-btn" data-filter="commercial">商業與設計</button>
+          <button type="button" class="filter-btn" data-filter="media">影視・動漫・3D</button>
+          <button type="button" class="filter-btn" data-filter="tech">人像與企業自動化</button>
+        </div>
+
+        <div class="usecase-grid" id="usecaseGrid">
+          <article class="usecase-card" data-category="commercial">
+            <div class="usecase-top">
+              <span class="usecase-title">🛍️ 1. 電商商品攝影與虛擬試穿</span>
+              <span class="usecase-cat">商業與設計</span>
+            </div>
+            <p>
+              將白底商品照自動去背、重新打光並融合成精品棚拍場景；或是把服飾平拍圖自然穿在指定姿勢的虛擬模特兒身上，大幅節省外拍與棚租成本。
+            </p>
+            <div class="usecase-tags">
+              <span class="mini-tag">IC-Light 打光</span>
+              <span class="mini-tag">去背融合</span>
+              <span class="mini-tag">虛擬試穿</span>
+            </div>
+          </article>
+
+          <article class="usecase-card" data-category="commercial">
+            <div class="usecase-top">
+              <span class="usecase-title">🏛️ 2. 建築與室內設計渲染</span>
+              <span class="usecase-cat">商業與設計</span>
+            </div>
+            <p>
+              匯入 SketchUp 白模、CAD 透視線稿或手繪草圖，透過 Depth/Canny 精準鎖定牆面結構，幾十秒內快速切換北歐風、侘寂風、現代輕奢等多組提案。
+            </p>
+            <div class="usecase-tags">
+              <span class="mini-tag">ControlNet Depth</span>
+              <span class="mini-tag">草圖轉寫實</span>
+              <span class="mini-tag">風格提案</span>
+            </div>
+          </article>
+
+          <article class="usecase-card" data-category="media">
+            <div class="usecase-top">
+              <span class="usecase-title">🎮 3. 遊戲美術與動漫角色開發</span>
+              <span class="usecase-cat">影視・動漫・3D</span>
+            </div>
+            <p>
+              快速繪製角色三視圖、裝備道具概念、遊戲無縫材質貼圖（Seamless Texture），還能幫黑白線稿自動平塗上色，讓繪師專注在創意與完稿。
+            </p>
+            <div class="usecase-tags">
+              <span class="mini-tag">角色一致性</span>
+              <span class="mini-tag">線稿自動上色</span>
+              <span class="mini-tag">LoRA 訓練</span>
+            </div>
+          </article>
+
+          <article class="usecase-card" data-category="media">
+            <div class="usecase-top">
+              <span class="usecase-title">🎬 4. AI 影片生成與風格轉繪</span>
+              <span class="usecase-cat">影視・動漫・3D</span>
+            </div>
+            <p>
+              整合 Wan、LTX-Video、AnimateDiff 等開源影片模型，實現「文字生片」、「靜態圖動起來」、真人實拍轉二次元動畫，以及角色對嘴配音動畫。
+            </p>
+            <div class="usecase-tags">
+              <span class="mini-tag">圖生影片 I2V</span>
+              <span class="mini-tag">影片轉繪 V2V</span>
+              <span class="mini-tag">分鏡動態化</span>
+            </div>
+          </article>
+
+          <article class="usecase-card" data-category="commercial">
+            <div class="usecase-top">
+              <span class="usecase-title">🎨 5. 平面海報與品牌視覺提案</span>
+              <span class="usecase-cat">商業與設計</span>
+            </div>
+            <p>
+              製作立體創意字體海報、QR Code 藝術化融合、包裝 mockup 模擬與節慶主視覺，用極低成本在開會前就產出多套視覺方向供客戶挑選。
+            </p>
+            <div class="usecase-tags">
+              <span class="mini-tag">創意文字特效</span>
+              <span class="mini-tag">包裝提案</span>
+              <span class="mini-tag">Flux 文字渲染</span>
+            </div>
+          </article>
+
+          <article class="usecase-card" data-category="media">
+            <div class="usecase-top">
+              <span class="usecase-title">🧊 6. 3D 資產與多視角貼圖輔助</span>
+              <span class="usecase-cat">影視・動漫・3D</span>
+            </div>
+            <p>
+              搭配開源 3D 節點（如 Hunyuan3D / TripoSR），從單張概念圖直接生成可匯入 Blender 的 3D 網格模型、法線貼圖與 PBR 材質，加速獨立遊戲開發。
+            </p>
+            <div class="usecase-tags">
+              <span class="mini-tag">單圖轉 3D</span>
+              <span class="mini-tag">法線/深度貼圖</span>
+              <span class="mini-tag">Blender 整合</span>
+            </div>
+          </article>
+
+          <article class="usecase-card" data-category="tech">
+            <div class="usecase-top">
+              <span class="usecase-title">📸 7. 人像精修、換裝與老照片修復</span>
+              <span class="usecase-cat">人像與企業自動化</span>
+            </div>
+            <p>
+              用遮罩局部更換髮型、服裝與背景，同時保持本人臉孔不變；也能為泛黃模糊的老照片去刮痕、智慧補全五官、自然上色並放大成 4K 高清照。
+            </p>
+            <div class="usecase-tags">
+              <span class="mini-tag">Inpainting 局部重繪</span>
+              <span class="mini-tag">FaceDetailer</span>
+              <span class="mini-tag">4K 超解析放大</span>
+            </div>
+          </article>
+
+          <article class="usecase-card" data-category="tech">
+            <div class="usecase-top">
+              <span class="usecase-title">⚙️ 8. 企業級自動化 AI 產線（API）</span>
+              <span class="usecase-cat">人像與企業自動化</span>
+            </div>
+            <p>
+              把調教好的工作流匯出為 API JSON，串接網頁前端、LINE Bot 或電商後台，打造「全自動頭像生成站」、「活動現場 AI 拍貼機」或夜間無人批次出圖系統。
+            </p>
+            <div class="usecase-tags">
+              <span class="mini-tag">Headless API</span>
+              <span class="mini-tag">批次處理</span>
+              <span class="mini-tag">互動活動拍貼機</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHAPTER 5 (NEW: INSTALLATION STEPS & MODEL FOLDER VISUAL GUIDE) -->
+      <section class="chapter-section" id="ch5">
+        <div class="chapter-header">
+          <span class="chapter-badge">第 5 章</span>
+          <div>
+            <h2>零失敗安裝教學與模型資料夾圖解</h2>
+            <p class="chapter-subtitle">不再被黑底白字指令嚇到！三步驟完成安裝，並一次搞懂模型該放哪個資料夾</p>
+          </div>
+        </div>
+
+        <p>
+          以前安裝開源 AI 工具常要敲一堆終端機指令，現在官方推出了「一鍵安裝桌面版」，整個上手過程大幅簡化成三個直覺步驟：
+        </p>
+
+        <figure class="figure-card">
+          <img src="assets/install-steps-guide.jpg" alt="三步驟安裝流程：下載官方桌面版、將模型放入對應資料夾、開啟範本一鍵生圖" />
+          <figcaption class="figure-caption-grid cols-3">
+            <div class="caption-step">
+              <span class="caption-step-num">STEP 1｜下載與安裝</span>
+              <strong>取得官方 ComfyUI Desktop</strong>
+              <span>前往官網 <code>comfy.org</code> 下載對應系統的安裝檔，雙擊一路下一步，程式會自動配好 Python 與顯卡環境。</span>
+            </div>
+            <div class="caption-step">
+              <span class="caption-step-num">STEP 2｜放好模型檔案</span>
+              <strong>將模型放入對應資料夾</strong>
+              <span>下載好的主模型（Checkpoint）或風格外掛（LoRA），只需依照副檔名與用途丟進對應的 <code>models/</code> 子資料夾。</span>
+            </div>
+            <div class="caption-step">
+              <span class="caption-step-num">STEP 3｜套用範本生圖</span>
+              <strong>開啟內建 Templates 按下 Run</strong>
+              <span>點選左上角 <code>Workflow → Browse Templates</code>，選取「文生圖」範本並按右下角 <strong>Run / Queue</strong>，第一張作品就誕生了！</span>
+            </div>
+          </figcaption>
+        </figure>
+
+        <h3>🛠️ 三種安裝方式怎麼選？</h3>
+        <div class="install-grid">
+          <article class="install-card recommended">
+            <span class="install-badge">⭐ 最推薦完全新手</span>
+            <h4>方案 A：官方 ComfyUI Desktop</h4>
+            <p>支援 Windows（NVIDIA 顯卡）與 macOS（Apple Silicon M 系列晶片）。</p>
+            <ol class="install-steps-ol">
+              <li>到官網 <code>comfy.org</code> 下載桌面安裝檔。</li>
+              <li>安裝時選擇一個<strong>剩餘空間大於 50GB</strong> 的硬碟（建議 SSD）。</li>
+              <li>安裝完成即內建 <strong>ComfyUI Manager</strong> 與繁體中文介面切換！</li>
+            </ol>
+          </article>
+
+          <article class="install-card">
+            <span class="install-badge">進階玩家愛用</span>
+            <h4>方案 B：Windows 免安裝整合包</h4>
+            <p>GitHub 官方發布的 Portable 壓縮檔，不污染系統環境。</p>
+            <ol class="install-steps-ol">
+              <li>從 GitHub Releases 下載 <code>ComfyUI_windows_portable</code>。</li>
+              <li>用 7-Zip 解壓縮至英文路徑（如 <code>D:\ComfyUI</code>）。</li>
+              <li>雙擊 <code>run_nvidia_gpu.bat</code> 啟動後於瀏覽器操作。</li>
+            </ol>
+          </article>
+
+          <article class="install-card">
+            <span class="install-badge">無獨顯 / 輕薄筆電救星</span>
+            <h4>方案 C：雲端瀏覽器版</h4>
+            <p>免安裝、免買顯卡、免下載動輒數 GB 的模型檔案。</p>
+            <ol class="install-steps-ol">
+              <li>註冊支援 ComfyUI 的雲端算力平台（如官方 Cloud 或線上工作流平台）。</li>
+              <li>直接套用雲端已下載好的熱門 Flux / SDXL / 影片模型。</li>
+              <li>用瀏覽器就能練習拉線，按使用時數彈性計費。</li>
+            </ol>
+          </article>
+        </div>
+
+        <h3>📂 新手必存！模型要放哪個資料夾？（視覺路徑地圖）</h3>
+        <p>
+          下載回來的模型大多是 <code>.safetensors</code> 檔（安全張量格式，比舊式 <code>.ckpt</code> 更安全）。只要放對下方資料夾，回到 ComfyUI 按一下鍵盤 <code>R</code> 重新整理（Refresh）就能立刻選到！
+        </p>
+
+        <div class="folder-map" aria-label="ComfyUI 模型資料夾結構圖">
+          <div class="folder-map-header">
+            <span>📁 ComfyUI /</span>
+            <span>💡 放完檔案後在介面按「R」即可刷新清單</span>
+          </div>
+          <ul class="folder-list">
+            <li class="folder-row">
+              <span class="folder-path">├── models/checkpoints/</span>
+              <span class="folder-desc"><strong>主模型大本營</strong>：放置標準完整模型（SD 1.5、SDXL 等整合版 <code>.safetensors</code>）。</span>
+            </li>
+            <li class="folder-row">
+              <span class="folder-path">├── models/diffusion_models/</span>
+              <span class="folder-desc"><strong>新一代獨立主模型</strong>：放置 Flux、Wan 影片等拆分架構的 UNet / Diffusion 主體檔。</span>
+            </li>
+            <li class="folder-row">
+              <span class="folder-path">├── models/loras/</span>
+              <span class="folder-desc"><strong>風格與角色外掛</strong>：放置所有畫風、服裝、特定角色的 LoRA 檔（可再自行建立分類子資料夾）。</span>
+            </li>
+            <li class="folder-row">
+              <span class="folder-path">├── models/vae/</span>
+              <span class="folder-desc"><strong>色彩顯影解碼器</strong>：放置獨立 VAE 檔案（如 <code>ae.safetensors</code>、<code>sdxl_vae.safetensors</code>）。</span>
+            </li>
+            <li class="folder-row">
+              <span class="folder-path">├── models/controlnet/</span>
+              <span class="folder-desc"><strong>構圖控制模型</strong>：放置 Canny 線稿、Depth 深度、OpenPose 骨架等 ControlNet 權重檔。</span>
+            </li>
+            <li class="folder-row">
+              <span class="folder-path">├── models/upscale_models/</span>
+              <span class="folder-desc"><strong>4K 超解析度放大模型</strong>：放置 <code>4x-UltraSharp.pth</code>、<code>RealESRGAN</code> 等高清放大檔。</span>
+            </li>
+            <li class="folder-row">
+              <span class="folder-path">├── custom_nodes/</span>
+              <span class="folder-desc"><strong>第三方擴充積木</strong>：透過 ComfyUI Manager 安裝的外掛節點都會自動收在這裡，無須手動搬動。</span>
+            </li>
+            <li class="folder-row">
+              <span class="folder-path">└── output/</span>
+              <span class="folder-desc"><strong>成品相簿資料夾</strong>：所有 <code>Save Image</code> 存下的 PNG 成品（皆自動內嵌工作流）都會存在此處！</span>
+            </li>
+          </ul>
+        </div>
+
+        <h3>🚑 新手三大常見報錯急救包</h3>
+        <div class="trouble-grid">
+          <div class="trouble-card">
+            <strong>🟥 1. 載入工作流出現紅色方塊</strong>
+            <p>代表你少了別人用的第三方自訂節點。點選上方 <strong>Manager → Install Missing Custom Nodes</strong> 一鍵補裝並重啟即可！</p>
+          </div>
+          <div class="trouble-card">
+            <strong>🌫️ 2. 生出來的圖灰濛濛或全是雜訊</strong>
+            <p>九成是 <code>VAE</code> 沒接對，或主模型（如 SDXL）誤用了不相容的 LoRA（如 SD 1.5）。確認模型版本一致即可解決。</p>
+          </div>
+          <div class="trouble-card">
+            <strong>💥 3. 出現 Out of Memory (OOM) 爆顯存</strong>
+            <p>先把畫布解析度調回 <code>1024×1024</code> 以下、張數 <code>batch_size</code> 設為 <code>1</code>，或改用 FP8 / GGUF 輕量量化模型。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 6 (UPGRADED: BILINGUAL SEARCHABLE GLOSSARY + MYTH-BUSTERS) -->
+      <section class="chapter-section" id="ch6">
+        <div class="chapter-header">
+          <span class="chapter-badge">第 6 章</span>
+          <div>
+            <h2>中英文介面術語速查表與常見迷思破解</h2>
+            <p class="chapter-subtitle">看國外 YouTube 教學或英文介面不再卡關！支援關鍵字即時反查中英文對照</p>
+          </div>
+        </div>
+
+        <p>
+          雖然 ComfyUI 支援在設定中切換繁體中文介面，但網路上許多優質教學、Civitai 範例與節點名稱仍以英文為主。下面整理了 <strong>24 個最常遇到的介面按鈕、核心節點與參數中英對照</strong>，輸入關鍵字就能秒查：
+        </p>
+
+        <div class="bilingual-controls">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="search" id="bilingualSearch" class="search-input" placeholder="輸入英文或中文關鍵字搜尋（例：Queue、去噪、LoRA）..." aria-label="搜尋中英文對照術語" />
+          </div>
+          <span class="bilingual-count" id="bilingualCount">顯示 24 / 24 筆術語</span>
+        </div>
+
+        <div class="filter-bar" id="bilingualFilters" role="tablist" aria-label="篩選術語分類">
+          <button type="button" class="filter-btn active" data-bcat="all">全部 (24)</button>
+          <button type="button" class="filter-btn" data-bcat="ui">介面與操作</button>
+          <button type="button" class="filter-btn" data-bcat="node">核心節點</button>
+          <button type="button" class="filter-btn" data-bcat="param">關鍵參數</button>
+          <button type="button" class="filter-btn" data-bcat="model">模型與生態</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="bilingual-table" id="bilingualTable">
+            <thead>
+              <tr>
+                <th style="width: 24%;">英文原文 (English)</th>
+                <th style="width: 20%;">繁體中文常見譯名</th>
+                <th style="width: 14%;">分類</th>
+                <th>白話說明與實戰用法</th>
+              </tr>
+            </thead>
+            <tbody id="bilingualTableBody">
+              <!-- UI -->
+              <tr data-bcat="ui">
+                <td class="en-term">Queue / Run</td>
+                <td class="zh-term">執行佇列 / 開始生成</td>
+                <td><span class="cat-pill">介面與操作</span></td>
+                <td>按下後啟動整條工作流開始算圖；快捷鍵為 <code>Ctrl + Enter</code>。</td>
+              </tr>
+              <tr data-bcat="ui">
+                <td class="en-term">Workflow</td>
+                <td class="zh-term">工作流（流程圖）</td>
+                <td><span class="cat-pill">介面與操作</span></td>
+                <td>由多個節點與連線構成的完整創作配方，可匯出為 <code>.json</code> 檔分享。</td>
+              </tr>
+              <tr data-bcat="ui">
+                <td class="en-term">Browse Templates</td>
+                <td class="zh-term">瀏覽官方範本</td>
+                <td><span class="cat-pill">介面與操作</span></td>
+                <td>內建一鍵範本庫，包含文生圖、圖生圖、Flux、AI 影片等標準連線模板。</td>
+              </tr>
+              <tr data-bcat="ui">
+                <td class="en-term">Bypass / Mute Node</td>
+                <td class="zh-term">略過（跳過）節點</td>
+                <td><span class="cat-pill">介面與操作</span></td>
+                <td>選中節點按 <code>Ctrl + B</code> 可暫時跳過該步驟（變紫色）測試前後效果差異，不用拆線！</td>
+              </tr>
+              <tr data-bcat="ui">
+                <td class="en-term">Mask Editor</td>
+                <td class="zh-term">遮罩編輯器</td>
+                <td><span class="cat-pill">介面與操作</span></td>
+                <td>在圖片節點按右鍵「Open in MaskEditor」，塗抹想局部重繪（換裝、修物）的區域。</td>
+              </tr>
+              <tr data-bcat="ui">
+                <td class="en-term">Subgraph / Group</td>
+                <td class="zh-term">子圖 / 群組框</td>
+                <td><span class="cat-pill">介面與操作</span></td>
+                <td>把一組相關節點框起來上色分類，或折疊成單一精簡積木，讓大圖整齊好讀。</td>
+              </tr>
+
+              <!-- Core Nodes -->
+              <tr data-bcat="node">
+                <td class="en-term">Load Checkpoint</td>
+                <td class="zh-term">載入主模型（檢查點）</td>
+                <td><span class="cat-pill">核心節點</span></td>
+                <td>載入繪圖主大腦，輸出 <code>MODEL</code>、<code>CLIP</code> 與 <code>VAE</code> 三條核心線。</td>
+              </tr>
+              <tr data-bcat="node">
+                <td class="en-term">CLIP Text Encode</td>
+                <td class="zh-term">CLIP 文字編碼器</td>
+                <td><span class="cat-pill">核心節點</span></td>
+                <td>輸入正向（Positive）或負向（Negative）提示詞，轉成 AI 看得懂的條件指令。</td>
+              </tr>
+              <tr data-bcat="node">
+                <td class="en-term">Empty Latent Image</td>
+                <td class="zh-term">空白潛在畫布</td>
+                <td><span class="cat-pill">核心節點</span></td>
+                <td>設定圖片寬度（width）、高度（height）與一次生成的張數（batch_size）。</td>
+              </tr>
+              <tr data-bcat="node">
+                <td class="en-term">KSampler</td>
+                <td class="zh-term">K 採樣器（去噪核心）</td>
+                <td><span class="cat-pill">核心節點</span></td>
+                <td>整個工作流的心臟，負責依照參數把雜訊一步步繪製成清晰構圖。</td>
+              </tr>
+              <tr data-bcat="node">
+                <td class="en-term">VAE Encode / Decode</td>
+                <td class="zh-term">VAE 編碼 / 解碼器</td>
+                <td><span class="cat-pill">核心節點</span></td>
+                <td>Encode 把實圖壓縮進潛空間（圖生圖必用）；Decode 把潛空間還原成可視圖片。</td>
+              </tr>
+              <tr data-bcat="node">
+                <td class="en-term">Save / Preview Image</td>
+                <td class="zh-term">儲存 / 僅預覽圖片</td>
+                <td><span class="cat-pill">核心節點</span></td>
+                <td>Save 會自動存進 <code>output/</code> 並內嵌工作流；Preview 只在畫面上看，不佔硬碟。</td>
+              </tr>
+
+              <!-- Parameters -->
+              <tr data-bcat="param">
+                <td class="en-term">Seed</td>
+                <td class="zh-term">隨機種子碼</td>
+                <td><span class="cat-pill">關鍵參數</span></td>
+                <td>控制初始雜訊樣貌的編號；設為 <code>fixed</code> 可固定構圖方便微調單一細節。</td>
+              </tr>
+              <tr data-bcat="param">
+                <td class="en-term">Steps</td>
+                <td class="zh-term">採樣步數</td>
+                <td><span class="cat-pill">關鍵參數</span></td>
+                <td>去噪精雕次數，一般建議 20~30 步（Turbo / Lightning 加速模型則僅需 4~8 步）。</td>
+              </tr>
+              <tr data-bcat="param">
+                <td class="en-term">CFG Scale</td>
+                <td class="zh-term">提示詞引導係數</td>
+                <td><span class="cat-pill">關鍵參數</span></td>
+                <td>決定 AI 多聽提示詞的話；SDXL 常設 5~8，Flux 等新一代模型常設 1.0~3.5。</td>
+              </tr>
+              <tr data-bcat="param">
+                <td class="en-term">Sampler &amp; Scheduler</td>
+                <td class="zh-term">採樣演算法與調度器</td>
+                <td><span class="cat-pill">關鍵參數</span></td>
+                <td>決定每一步降噪的數學策略，新手最穩搭檔為 <code>euler</code> + <code>normal / simple</code> 或 <code>dpmpp_2m</code> + <code>karras</code>。</td>
+              </tr>
+              <tr data-bcat="param">
+                <td class="en-term">Denoise</td>
+                <td class="zh-term">重繪幅度（去噪強度）</td>
+                <td><span class="cat-pill">關鍵參數</span></td>
+                <td>文生圖必為 <code>1.0</code>；圖生圖想保留原圖輪廓改畫風，通常設在 <code>0.4 ~ 0.65</code>。</td>
+              </tr>
+              <tr data-bcat="param">
+                <td class="en-term">Strength (LoRA / CN)</td>
+                <td class="zh-term">影響權重強度</td>
+                <td><span class="cat-pill">關鍵參數</span></td>
+                <td>控制 LoRA 風格或 ControlNet 骨架有多強烈（一般從 <code>0.7 ~ 0.9</code> 開始微調）。</td>
+              </tr>
+
+              <!-- Models & Ecosystem -->
+              <tr data-bcat="model">
+                <td class="en-term">Checkpoint / Diffusion Model</td>
+                <td class="zh-term">主模型 / 基礎大模型</td>
+                <td><span class="cat-pill">模型與生態</span></td>
+                <td>決定整體繪畫實力與知識庫的底層大模型（如 SDXL、Flux.1、Wan 影片模型）。</td>
+              </tr>
+              <tr data-bcat="model">
+                <td class="en-term">LoRA</td>
+                <td class="zh-term">微調外掛模型</td>
+                <td><span class="cat-pill">模型與生態</span></td>
+                <td>輕量外掛（幾十至幾百 MB），疊加在主模型上快速套用特定畫風、角色或商品外觀。</td>
+              </tr>
+              <tr data-bcat="model">
+                <td class="en-term">ControlNet</td>
+                <td class="zh-term">結構控制網路</td>
+                <td><span class="cat-pill">模型與生態</span></td>
+                <td>讓 AI 嚴格遵循線稿（Canny）、空間深度（Depth）或人物骨架（OpenPose）來作畫。</td>
+              </tr>
+              <tr data-bcat="model">
+                <td class="en-term">IP-Adapter</td>
+                <td class="zh-term">圖像風格 / 人臉遷移</td>
+                <td><span class="cat-pill">模型與生態</span></td>
+                <td>直接「餵一張參考圖」給 AI 學習其畫風、光影配色或人物五官，免寫落落長提示詞。</td>
+              </tr>
+              <tr data-bcat="model">
+                <td class="en-term">Inpainting / Outpainting</td>
+                <td class="zh-term">局部重繪 / 擴圖補邊</td>
+                <td><span class="cat-pill">模型與生態</span></td>
+                <td>Inpainting 修改畫中局部（換衣服、去路人）；Outpainting 往四周延伸擴大畫面。</td>
+              </tr>
+              <tr data-bcat="model">
+                <td class="en-term">ComfyUI Manager</td>
+                <td class="zh-term">節點與模型管理器</td>
+                <td><span class="cat-pill">模型與生態</span></td>
+                <td>內建的「應用商店」，負責一鍵安裝缺少的自訂節點、更新套件與排查相容問題。</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="empty-search-msg" id="emptySearchMsg">找不到符合的術語，試試看搜尋「KSampler」、「去噪」或點選「全部」！</div>
+        </div>
+
+        <h3>💡 初學者最常問的三大迷思（點選展開）</h3>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>❓ 迷思 1：畫面上滿滿的方塊和連線好像在寫程式，不會寫程式也能學嗎？</summary>
+            <div class="faq-answer">
+              <strong>完全不需要寫任何一行程式碼！</strong>ComfyUI 的本質其實是「視覺化流程圖」——就像用積木拼裝濾水器，只要理解「原料從左邊進去、成品從右邊出來」的方向性與顏色配對，設計師、插畫師或完全沒寫過程式的新手都能很快上手。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>❓ 迷思 2：我一定要買一張很貴的頂級顯示卡（如 RTX 4090）才能玩嗎？</summary>
+            <div class="faq-answer">
+              <strong>不需要！</strong>ComfyUI 以省記憶體著稱，一般配備 NVIDIA 8GB 顯存的筆電或桌機就能流暢練習圖片生成；Apple Silicon（M1/M2/M3/M4）Mac 也能跑。如果電腦沒有獨立顯卡，也可以直接使用雲端算力平台透過瀏覽器練習，完全零硬體壓力。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>❓ 迷思 3：每次想做新效果，都要自己從空白畫布慢慢拉幾十條線嗎？</summary>
+            <div class="faq-answer">
+              <strong>千萬別從零硬拉！</strong>最聰明的學習法是「先套用、再微調」：善用內建的<strong>官方範本庫（Browse Templates）</strong>，點選即可一鍵開啟文生圖、圖生圖、局部重繪甚至影片生成流程；你也可以直接把社群分享的 PNG 作品拖進畫面載入，看懂結構後再改成自己的版本。
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- CHAPTER 7 -->
+      <section class="chapter-section" id="ch7">
+        <div class="chapter-header">
+          <span class="chapter-badge">第 7 章</span>
+          <div>
+            <h2>零基礎上手路線圖、硬體建議與隨堂測驗</h2>
+            <p class="chapter-subtitle">照著四個階段循序漸進，第一天就能產出你的第一張專屬作品</p>
+          </div>
+        </div>
+
+        <h3>🗺️ 四階段新手成長路線</h3>
+        <div class="roadmap-list">
+          <div class="roadmap-step">
+            <span class="roadmap-phase">第 1 階段｜啟程</span>
+            <h4>跑通第一張圖</h4>
+            <ul>
+              <li>安裝官方 <strong>ComfyUI Desktop</strong> 桌面版</li>
+              <li>開啟內建 <code>Browse Templates</code> 文生圖範本</li>
+              <li>把 1 個主模型放入 <code>checkpoints/</code> 跑出首圖</li>
+            </ul>
+          </div>
+          <div class="roadmap-step">
+            <span class="roadmap-phase">第 2 階段｜熟悉</span>
+            <h4>掌控參數與風格</h4>
+            <ul>
+              <li>實驗不同 <code>Seed</code>、<code>Steps</code> 與提示詞</li>
+              <li>學會用 <strong>ComfyUI Manager</strong> 補裝缺少節點</li>
+              <li>串接 <code>Load LoRA</code> 切換專屬畫風</li>
+            </ul>
+          </div>
+          <div class="roadmap-step">
+            <span class="roadmap-phase">第 3 階段｜掌控</span>
+            <h4>圖生圖與精準控制</h4>
+            <ul>
+              <li>實作「範例 B」圖生圖並調整 <code>Denoise</code></li>
+              <li>學會用 <code>Mask Editor</code> 局部重繪換裝換景</li>
+              <li>實作「範例 C」用 <code>ControlNet</code> 控草圖構圖</li>
+            </ul>
+          </div>
+          <div class="roadmap-step">
+            <span class="roadmap-phase">第 4 階段｜進階</span>
+            <h4>商業實戰與影音</h4>
+            <ul>
+              <li>尾端串接 4K 超解析度放大與人臉自動細化</li>
+              <li>整理成個人常用範本庫與子圖（Subgraph）</li>
+              <li>挑戰圖生影片、電商批次修圖或 API 整合</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>💻 設備與執行方式快速建議</h3>
+        <div class="hw-grid">
+          <div class="hw-card">
+            <div class="hw-tier">🌱 輕量體驗 / 筆電族</div>
+            <h4>雲端算力 或 8GB VRAM</h4>
+            <p>可流暢運行 SD 1.5、SDXL 與量化版（GGUF/FP8）Flux 模型，最適合初學者熟悉節點操作。</p>
+          </div>
+          <div class="hw-card">
+            <div class="hw-tier">🚀 主流推薦 / 創作者</div>
+            <h4>NVIDIA 12GB ~ 16GB VRAM</h4>
+            <p>（如 RTX 4060 Ti 16G / 4070 / 5070）可順暢跑 Flux、多組 ControlNet 串接與輕量 AI 影片生成。</p>
+          </div>
+          <div class="hw-card">
+            <div class="hw-tier">🏆 專業重度 / 影音工作室</div>
+            <h4>24GB+ VRAM 或雲端 GPU</h4>
+            <p>適合高解析度 AI 影片生成、複雜多階段商業修圖與大量批次自動化任務。</p>
+          </div>
+        </div>
+
+        <h3>📝 隨堂小測驗（5 題）：檢驗你的 ComfyUI 入門實力！</h3>
+        <div class="quiz-box" id="quizBox">
+          <!-- Question 1 -->
+          <div class="quiz-question" data-answer="b">
+            <div class="quiz-q-title">Q1. 在 ComfyUI 經典文生圖流程中，哪一個節點是「真正的繪圖核心」，負責把雜訊一步步去噪雕塑成畫面？</div>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-choice="a">A. Save Image（儲存圖片）</button>
+              <button type="button" class="quiz-opt" data-choice="b">B. KSampler（採樣器）</button>
+              <button type="button" class="quiz-opt" data-choice="c">C. Empty Latent Image（空白潛在畫布）</button>
+            </div>
+            <div class="quiz-feedback" data-ok="✅ 答對了！KSampler 是整個工作流的心臟，負責結合模型、提示詞與畫布進行反覆去噪繪圖。" data-err="❌ 再想想看喔！真正進行多步驟去噪、結合提示詞繪圖的靈魂核心是 B. KSampler（採樣器）。"></div>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="quiz-question" data-answer="c">
+            <div class="quiz-q-title">Q2. 你在網路上看到一張大神用 ComfyUI 產出的 PNG 原圖，想快速學習他的節點排法，最快的方法是什麼？</div>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-choice="a">A. 截圖放大，自己照著一個一個重拉</button>
+              <button type="button" class="quiz-opt" data-choice="b">B. 寫 Python 程式碼去破解圖片</button>
+              <button type="button" class="quiz-opt" data-choice="c">C. 直接把那張 PNG 圖片拖進 ComfyUI 視窗，自動還原整套工作流</button>
+            </div>
+            <div class="quiz-feedback" data-ok="✅ 完全正確！ComfyUI 產出的 PNG 圖片預設內嵌工作流 JSON，拖進去就能一秒載入完整節點圖！" data-err="❌ 其實有更神奇的方法！答案是 C：直接把 ComfyUI 產出的 PNG 原圖拖進視窗，就會自動載入完整工作流。"></div>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="quiz-question" data-answer="a">
+            <div class="quiz-q-title">Q3. 做「圖生圖（Img2Img）」想保留原本草圖的大致輪廓，同時換上新畫風，KSampler 的 Denoise（重繪幅度）通常怎麼調整？</div>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-choice="a">A. 調降到 0.45 ~ 0.65 左右（保留部分原圖資訊）</button>
+              <button type="button" class="quiz-opt" data-choice="b">B. 設成 1.0（完全打掉重練）</button>
+              <button type="button" class="quiz-opt" data-choice="c">C. 設成 0.0（完全不做任何改動）</button>
+            </div>
+            <div class="quiz-feedback" data-ok="✅ 精準！Denoise = 1.0 會徹底忽略原圖從頭畫，0.45~0.65 則是保留原圖構圖並重新上色的黃金區間。" data-err="❌ 正確答案是 A！設 1.0 會完全無視原圖重畫，0.0 則幾乎沒變化，圖生圖最常用 0.45 ~ 0.65。"></div>
+          </div>
+
+          <!-- Question 4 -->
+          <div class="quiz-question" data-answer="b">
+            <div class="quiz-q-title">Q4. 你下載了一個可愛水彩畫風的 LoRA（.safetensors 檔），應該放進哪一個資料夾？</div>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-choice="a">A. output/</button>
+              <button type="button" class="quiz-opt" data-choice="b">B. models/loras/</button>
+              <button type="button" class="quiz-opt" data-choice="c">C. models/vae/</button>
+            </div>
+            <div class="quiz-feedback" data-ok="✅ 沒錯！所有風格與角色 LoRA 都放在 models/loras/，放完按鍵盤 R 刷新就能選用！" data-err="❌ 答案是 B. models/loras/ 喔！output/ 是存成品圖的地方，models/vae/ 則是放色彩解碼器。"></div>
+          </div>
+
+          <!-- Question 5 -->
+          <div class="quiz-question" data-answer="a">
+            <div class="quiz-q-title">Q5. 載入別人的工作流後，畫布上出現「紅色框框的節點（Missing Node）」，最輕鬆的解法是什麼？</div>
+            <div class="quiz-options">
+              <button type="button" class="quiz-opt" data-choice="a">A. 打開 ComfyUI Manager，點選「Install Missing Custom Nodes」一鍵補裝</button>
+              <button type="button" class="quiz-opt" data-choice="b">B. 直接把整個 ComfyUI 刪除重灌</button>
+              <button type="button" class="quiz-opt" data-choice="c">C. 把顯示卡拔起來重插</button>
+            </div>
+            <div class="quiz-feedback" data-ok="✅ 滿分觀念！遇到缺節點紅框別緊張，用 ComfyUI Manager 一鍵安裝缺少的擴充節點並重啟就能搞定。" data-err="❌ 不用重灌啦！答案是 A：透過 ComfyUI Manager 的「Install Missing Custom Nodes」就能一鍵自動安裝補齊。"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <p><strong>ComfyUI 零基礎完全入門講義（完整圖文雙語互動版）</strong></p>
+        <p>可點擊右上角「列印 / PDF」保存離線複習，或隨時切換深色模式護眼閱讀。</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
